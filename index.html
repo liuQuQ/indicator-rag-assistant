@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>启明零售 · 指标口径问答助手</title>
+  <link rel="stylesheet" href="styles.css">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-mark">QM</div>
+        <div>
+          <h1>启明零售集团</h1>
+          <p>企业指标口径知识库与 RAG 问答助手</p>
+        </div>
+      </div>
+      <div class="login-note">课程大作业演示系统 · 学号 202364058 刘欣雨 · 仅用于教学</div>
+      <form id="loginForm">
+        <label>账号</label>
+        <input id="username" type="text" autocomplete="username" placeholder="student 或 teacher" required>
+        <label>密码</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        <div id="loginError" class="error"></div>
+        <button type="submit" class="primary">登录</button>
+      </form>
+      <div class="demo-accounts">
+        <strong>演示账号</strong>
+        <span>学生：student / 202364058</span>
+        <span>审阅：teacher / 20261207</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="appView" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark small">QM</div>
+        <div>
+          <div class="app-title">指标口径问答助手</div>
+          <div class="app-sub">知识库：3 份制度文档 + 5 封邮件 + CR-B-01　|　65 张指标卡</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="userBadge" class="badge"></span>
+        <button id="logoutBtn" class="ghost">退出登录</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat-panel">
+        <div class="panel-head">
+          <h2>口径问答</h2>
+          <span class="hint">所有回答均附指标卡编号与原文段落</span>
+        </div>
+        <div id="chatLog" class="chat-log">
+          <div class="welcome">
+            <h3>你好，我是数据标准助手</h3>
+            <p>可以问我指标定义、公式、版本生效日期、口径冲突与拒答边界。例如：</p>
+            <div class="chips">
+              <button class="chip" data-q="FIN-004 毛利率怎么算，2026年12月后有什么变化">FIN-004 版本变化</button>
+              <button class="chip" data-q="活跃客户与活跃会员有什么区别">活跃客户 vs 活跃会员</button>
+              <button class="chip" data-q="客单价到底怎么算">客单价口径</button>
+              <button class="chip" data-q="2026年8月还能引用履约时效 OPS-013 吗">OPS-013 作废</button>
+              <button class="chip" data-q="存货跌价准备怎么定义">超范围拒答</button>
+            </div>
+          </div>
+        </div>
+        <form id="askForm" class="ask-form">
+          <input id="questionInput" type="text" placeholder="请输入指标名称、编号或口径问题，回车发送…" autocomplete="off">
+          <button type="submit" class="primary">提问</button>
+        </form>
+      </section>
+
+      <aside class="side-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="cards">指标卡</button>
+          <button class="tab" data-tab="conflicts">冲突</button>
+          <button class="tab" data-tab="eval">评测</button>
+        </div>
+        <div id="tabCards" class="tab-content active">
+          <div class="filters">
+            <input id="cardSearch" type="text" placeholder="搜索编号 / 名称 / 别名">
+            <select id="domainFilter">
+              <option value="">全部主题域</option>
+            </select>
+          </div>
+          <div id="cardList" class="card-list"></div>
+        </div>
+        <div id="tabConflicts" class="tab-content">
+          <div id="conflictList" class="conflict-list"></div>
+        </div>
+        <div id="tabEval" class="tab-content">
+          <div id="evalBox" class="eval-box"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="cards-data.js"></script>
+  <script src="conflict-data.js"></script>
+  <script src="eval-data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

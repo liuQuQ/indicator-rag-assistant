@@ -1,0 +1,9 @@
+# 临时文件与系统文件
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/
+.idea/
+.vscode/
