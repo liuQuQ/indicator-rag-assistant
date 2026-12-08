@@ -4,6 +4,10 @@
 
 把三份制度文档（财务指标管理制度 v3.1、运营报表口径说明 2026Q3、销售与客户指标手册 v2.4）与五封邮件中的指标口径整理为 **65 张可追溯指标卡**，实现带登录、引用、冲突裁定、版本路由与拒答边界的静态问答应用，并用 30 题自建评测集验证。
 
+## 源码仓库
+
+https://github.com/liuQuQ/indicator-rag-assistant
+
 ## 在线演示
 
 - 链接：<https://indicator-rag-assistant.app.workbuddy.host/?sharecode=W6H6ZKFWYN>
